@@ -6,7 +6,7 @@ Redmine::Plugin.register :redmine_issue_dynamic_edit do
   name 'Redmine Dynamic edit Issue plugin'
   author 'Hugo Zilliox | ablida'
   description 'Allows users to dynamically update issue attributes in detailed view without refreshing the page (JIRA style)'
-  version '0.9.4'
+  version '0.9.5'
   url 'https://github.com/ablida/redmine_issue_dynamic_edit'
   author_url 'https://github.com/ablida/'
   settings default: {
