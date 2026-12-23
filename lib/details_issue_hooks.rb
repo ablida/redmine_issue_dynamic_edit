@@ -50,6 +50,7 @@ class DetailsIssueHooks < Redmine::Hook::ViewListener
     content = "<script>\n"
     content << " const _ISSUE_ID = \"#{context[:request].path_parameters[:id]}\";\n"
     content << " const _PROJECT_ID = \"#{Issue.find(context[:request].path_parameters[:id]).project_id}\";\n"
+    content << " const _ICON_CHECKED = " + context[:hook_caller].sprite_icon('checked', icon_only: true).to_json + ";\n"
     content << " const _TXT_CONFLICT_TITLE = \"" + l(:ide_txt_notice_conflict_title) + "\";\n"
     content << " const _TXT_CONFLICT_TXT = \"" + l(:ide_txt_notice_conflict_text) + "\";\n"
     content << " const _TXT_CONFLICT_LINK = \"" + l(:ide_txt_notice_conflict_link) + "\";\n"

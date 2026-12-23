@@ -26,14 +26,20 @@ _CONF_LISTENER_TARGET =
 
 const SVG_EDIT =
   '<svg style="width: 1em; height: 1em;" version="1.1" viewBox="0 0 24 24" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g class="svg_edit"><path d="m2 20c0 1.1.9 2 2 2h2.6l-4.6-4.6z"/><path d="m21.6 5.6-3.2-3.2c-.8-.8-2-.8-2.8 0l-.2.2c-.4.4-.4 1 0 1.4l4.6 4.6c.4.4 1 .4 1.4 0l.2-.2c.8-.8.8-2 0-2.8z"/><path d="m14 5.4c-.4-.4-1-.4-1.4 0l-9.1 9.1c-.5.5-.5 1.1-.1 1.5l4.6 4.6c.4.4 1 .4 1.4 0l9.1-9.1c.4-.4.4-1 0-1.4z"/></g></svg>';
+const SVG_VALID_FALLBACK =
+  '<svg style="width: 1em; height: 1em; fill:#27ae60;" version="1.1" viewBox="0 0 24 24" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="info"/><g id="icons"><path d="M10,18c-0.5,0-1-0.2-1.4-0.6l-4-4c-0.8-0.8-0.8-2,0-2.8c0.8-0.8,2.1-0.8,2.8,0l2.6,2.6l6.6-6.6   c0.8-0.8,2-0.8,2.8,0c0.8,0.8,0.8,2,0,2.8l-8,8C11,17.8,10.5,18,10,18z" class="svg_check"/></g></svg>';
+/* Redmine's own green checkmark (sprite icon), injected by details_issue_hooks.rb */
 const SVG_VALID =
-  '<svg style="width: 1em; height: 1em; fill:white;" version="1.1" viewBox="0 0 24 24" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="info"/><g id="icons"><path d="M10,18c-0.5,0-1-0.2-1.4-0.6l-4-4c-0.8-0.8-0.8-2,0-2.8c0.8-0.8,2.1-0.8,2.8,0l2.6,2.6l6.6-6.6   c0.8-0.8,2-0.8,2.8,0c0.8,0.8,0.8,2,0,2.8l-8,8C11,17.8,10.5,18,10,18z" class="svg_check"/></g></svg>';
+  typeof _ICON_CHECKED !== "undefined" && _ICON_CHECKED
+    ? _ICON_CHECKED
+    : SVG_VALID_FALLBACK;
 const IDE_SVG_COPY =
   '<svg style="width: 1em; height: 1em;" viewBox="-1.6 -1.6 19.2 19.2" fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg>';
 const IDE_SVG_COPIED =
   '<svg style="width: 1em; height: 1em;" version="1.1" viewBox="0 0 24 24" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="M10,18c-0.5,0-1-0.2-1.4-0.6l-4-4c-0.8-0.8-0.8-2,0-2.8c0.8-0.8,2.1-0.8,2.8,0l2.6,2.6l6.6-6.6   c0.8-0.8,2-0.8,2.8,0c0.8,0.8,0.8,2,0,2.8l-8,8C11,17.8,10.5,18,10,18z" class="svg_check"/></svg>';
+/* Octicons x-16 (same as <XIcon size={16} /> from @primer/octicons-react; React can't be imported here, so the SVG is inlined) */
 const SVG_CANCEL =
-  '<svg style="width: 1em; height: 1em;" version="1.1" viewBox="0 0 24 24" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="info"/><g id="icons"><path d="M14.8,12l3.6-3.6c0.8-0.8,0.8-2,0-2.8c-0.8-0.8-2-0.8-2.8,0L12,9.2L8.4,5.6c-0.8-0.8-2-0.8-2.8,0   c-0.8,0.8-0.8,2,0,2.8L9.2,12l-3.6,3.6c-0.8,0.8-0.8,2,0,2.8C6,18.8,6.5,19,7,19s1-0.2,1.4-0.6l3.6-3.6l3.6,3.6   C16,18.8,16.5,19,17,19s1-0.2,1.4-0.6c0.8-0.8,0.8-2,0-2.8L14.8,12z" class="svg_cancel"/></g></svg>';
+  '<svg class="octicon octicon-x" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"></path></svg>';
 
 /*
  * Allow inclusion from other page
@@ -314,6 +320,12 @@ const cloneEditForm = function () {
           let btn_edit = document.createElement("span");
           btn_edit.classList.add("iconEdit");
           btn_edit.innerHTML = SVG_EDIT;
+          /* wrap the displayed value so the editor can replace it (in-place editing) */
+          const valueElt = elt.querySelector(".value");
+          const display = document.createElement("span");
+          display.classList.add("dynamicDisplay");
+          while (valueElt.firstChild) display.appendChild(valueElt.firstChild);
+          valueElt.appendChild(display);
           elt.querySelector(".value").insertBefore(btn_edit, null);
           elt.querySelector(".value").insertBefore(ideCreateCopyButton(), null);
           elt.querySelector(".value").insertBefore(dynamicEditField, null);
@@ -381,6 +393,35 @@ const cloneEditForm = function () {
   }
 };
 
+/* Open an editor in place, focus it and open dropdowns right away */
+const ideOpenEditor = function (field) {
+  if (!field) return;
+  field.classList.add("open");
+  const input = field.querySelector("select, input:not([type=hidden]), textarea");
+  if (!input) return;
+  input.focus();
+  if (input.matches("select:not([multiple])") && input.showPicker) {
+    /* needs the user gesture of the click that got us here */
+    try {
+      input.showPicker();
+    } catch (err) {}
+  } else if (input.matches('input[type="text"], input:not([type]), textarea')) {
+    const len = (input.value || "").length;
+    try {
+      input.setSelectionRange(len, len);
+    } catch (err) {}
+  }
+};
+
+/* Enter validates single line inputs */
+document.querySelector("body").addEventListener("keydown", function (e) {
+  if (e.key !== "Enter" || !e.target.matches) return;
+  if (!e.target.matches(".dynamicEditField input:not([type=checkbox]):not([type=radio])")) return;
+  e.preventDefault();
+  const valid = e.target.closest(".dynamicEditField").querySelector(".action.valid");
+  if (valid) valid.click();
+});
+
 /* Perform action on .value (display edit form) */
 document
   .querySelector("body")
@@ -404,7 +445,7 @@ document
       });
       if (!e.target.closest("a") && !e.target.closest("button")) {
         let selector = container.querySelector(".dynamicEditField");
-        if (selector) selector.classList.add("open");
+        if (selector) ideOpenEditor(selector);
       }
     }
   });
@@ -427,7 +468,7 @@ document
       if (is_description) selector = e.target.closest(".description");
       if (is_subject) selector = e.target.closest(".subject");
       if (selector.querySelector(".dynamicEditField"))
-        selector.querySelector(".dynamicEditField").classList.add("open");
+        ideOpenEditor(selector.querySelector(".dynamicEditField"));
     }
   });
 

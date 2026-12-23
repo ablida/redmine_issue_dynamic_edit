@@ -88,55 +88,100 @@ body.controller-issues.action-show div.issue.details .iconCopy.copyError {
 	opacity: 1;
 }
 
+/* In-place editor: replaces the displayed value while open */
 body.controller-issues.action-show .dynamicEditField {
-	display: inline-block;
-	position:absolute;
-	opacity: 0;
-	transition: opacity .3s ease-in;
-	/* left:0; correct position on top of icon */
-	bottom: 100%;
-	margin-bottom: 5px;
+	display: none;
 	box-sizing: border-box;
-	padding: 10px;
-	border-radius: 3px;
-	background: white;
-	pointer-events: none;
-	box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
-	width: auto;
+	padding: 0;
+	margin: 0;
+	background: transparent;
 	white-space: nowrap; /* force icons to stay on the same line */
 }
 
-body.controller-issues.action-show .subject .dynamicEditField {
-	bottom: initial;
-	top:100%;
+body.controller-issues.action-show .dynamicEditField.open {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: nowrap; /* keep the buttons to the right of the field */
+	max-width: 100%;
 }
 
-body.controller-issues.action-show .dynamicEditField.open {
-	opacity: 1;
-	z-index: 999;
-	pointer-events: auto;
-	resize: horizontal;
-	overflow: auto;
+/* let the field shrink instead of pushing the buttons onto a new line */
+body.controller-issues.action-show .dynamicEditField.open > select:not([multiple]),
+body.controller-issues.action-show .dynamicEditField.open > input {
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 100%;
+}
+
+/* give short selects (e.g. priority) enough room and a normal height */
+body.controller-issues.action-show .dynamicEditField select:not([multiple]) {
+	width: auto;
+	min-width: 12em;
+	height: auto;
+	min-height: 2em;
+	padding: 2px 4px;
+	line-height: normal;
+}
+
+/* hide the displayed value (and its icons) while its editor is open */
+body.controller-issues.action-show .attribute .value:has(> .dynamicEditField.open) > .dynamicDisplay,
+body.controller-issues.action-show .attribute .value:has(> .dynamicEditField.open) > .iconEdit,
+body.controller-issues.action-show .attribute .value:has(> .dynamicEditField.open) > .iconCopy,
+body.controller-issues.action-show .issue.details .description:has(> .dynamicEditField.open) > .wiki,
+body.controller-issues.action-show .issue.details .description:has(> .dynamicEditField.open) .iconEdit,
+body.controller-issues.action-show .issue.details .description:has(> .dynamicEditField.open) .iconCopy,
+body.controller-issues.action-show .issue.details div.subject:has(> .dynamicEditField.open) > h3 {
+	display: none;
+}
+
+body.controller-issues.action-show .issue.details div.subject > .dynamicEditField.open {
+	display: flex;
+	flex: 1;
+}
+
+body.controller-issues.action-show .issue.details div.subject .dynamicEditField input[type="text"] {
+	width: 100% !important;
+	flex: 1;
 }
 
 body.controller-issues.action-show #TitleInput.dynamicEditField {
 	font-size: 0.57em;
 }
 
+/* buttons: icon only, no theme button chrome (shadow, border, gradient) */
 body.controller-issues.action-show .dynamicEditField button.action {
-	margin-left: .5em;
+	appearance: none;
+	-webkit-appearance: none;
+	margin: 0 0 0 .25em;
+	padding: 2px;
 	cursor: pointer;
 	border: 0;
-	background-color: #efefef;
+	border-radius: 3px;
+	box-shadow: none;
+	text-shadow: none;
+	background: none;
 	line-height: 0;
+	flex: 0 0 auto;
 }
 
-body.controller-issues.action-show .dynamicEditField button.action.valid {
-	font-weight: 700;
-	background-color: #27ae60;
-	color: white;
+body.controller-issues.action-show .dynamicEditField button.action:hover {
+	background: rgba(0,0,0,.08);
 }
 
+body.controller-issues.action-show .dynamicEditField button.action.valid,
+body.controller-issues.action-show .dynamicEditField button.action.valid .icon-checked,
+body.controller-issues.action-show .dynamicEditField button.action.valid .icon-svg {
+	stroke: #27ae60;
+}
+
+body.controller-issues.action-show .dynamicEditField button.action.refuse {
+	color: #666;
+}
+
+body.controller-issues.action-show .dynamicEditField button.action.refuse svg {
+	width: 16px;
+	height: 16px;
+}
 
 body.controller-issues.action-show .dynamicEditField select {
 	background-image:none;
@@ -168,6 +213,7 @@ body.controller-issues.action-show div.issue div.subject h3 {
 
 body.controller-issues.action-show .dynamicEditField input[type="text"] {
 	width: auto !important;
+	max-width: 100%;
 }
 
 body.controller-issues.action-show .dynamicEditField textarea {
@@ -202,19 +248,9 @@ body.controller-issues.action-show .dynamicEditField .check_box_group {
 		display: block;
 	}
 
-	body.controller-issues.action-show .dynamicEditField {
-		display: block;
-		position: relative;
-		margin: 10px 0;
-		white-space: normal;
-		height: 0;
-		overflow: hidden;
-		padding: 0;
-	}
-
 	body.controller-issues.action-show .dynamicEditField.open {
-		height: auto;
-		padding: 10px;
+		display: flex;
+		white-space: normal;
 	}
 }
 
